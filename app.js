@@ -107,23 +107,8 @@
 
   // --- Static Fallback (GitHub Pages) ---
   const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v8';
-  const FIXED_PAIRINGS = [
-    { id: 'p1', name: 'Phạm Thị Lan', targetId: 'p2' },
-    { id: 'p2', name: 'Nguyễn Văn Hiếu', targetId: 'p1' },
-    { id: 'p3', name: 'Nguyễn Thị Hồng Thủy', targetId: 'p6' },
-    { id: 'p4', name: 'Phạm Quốc Huy', targetId: 'p7' },
-    { id: 'p5', name: 'Võ Minh Trường', targetId: 'p14' },
-    { id: 'p6', name: 'Trương Đình Phúc', targetId: 'p5' },
-    { id: 'p7', name: 'Bá Đình Huỳnh', targetId: 'p4' },
-    { id: 'p8', name: 'Nguyễn Ngọc Hải Hà', targetId: 'p11' },
-    { id: 'p9', name: 'Võ Thị Minh Huyền', targetId: 'p10' },
-    { id: 'p10', name: 'Lê Quốc Định', targetId: 'p12' },
-    { id: 'p11', name: 'Trương Thanh Hiền', targetId: 'p15' },
-    { id: 'p12', name: 'Trịnh Thị Tuyết Hà', targetId: 'p13' },
-    { id: 'p13', name: 'Lê Văn Thành', targetId: 'p3' },
-    { id: 'p14', name: 'Phạm Thanh Hà', targetId: 'p9' },
-    { id: 'p15', name: 'Hà Quang Thiều', targetId: 'p8' },
-  ];
+  const _ENC = 'ASF4LjsoPT8uEz54YHgqaHh2eDQ7Nz94YHgKMrvg+zd6DjK74dF6Fjs0eHZ4Mz54YHgqa3gndiF4LjsoPT8uEz54YHgqa3h2eDQ7Nz94YHgUPS8ju+HfNHoMntk0ehIzu+DlL3h2eDM+eGB4Kmh4J3YheC47KD0/LhM+eGB4Kmx4dng0Ozc/eGB4FD0vI7vh3zR6DjK74dF6ErvhyTQ9eg4yu+H9I3h2eDM+eGB4Kml4J3YheC47KD0/LhM+eGB4Km14dng0Ozc/eGB4CjK74Ps3egsvu+HLOXoSLyN4dngzPnhgeCpueCd2IXguOyg9Py4TPnhgeCprbnh2eDQ7Nz94YHgMme96FzM0MnoOKJzqu+HHND14dngzPnhgeCpveCd2IXguOyg9Py4TPnhgeCpveHZ4NDs3P3hgeA4onOqc+zQ9ep7KmfY0MnoKMpngOXh2eDM+eGB4Kmx4J3YheC47KD0/LhM+eGB4Km54dng0Ozc/eGB4GJn7ep7KmfY0MnoSL7vh6TQyeHZ4Mz54YHgqbXgndiF4LjsoPT8uEz54YHgqa2t4dng0Ozc/eGB4FD0vI7vh3zR6FD274dc5ehK74PkzehKZ+nh2eDM+eGB4KmJ4J3YheC47KD0/LhM+eGB4KmtqeHZ4NDs3P3hgeAyZ73oOMrvh0XoXMzQyehIvI7vh2zR4dngzPnhgeCpjeCd2IXguOyg9Py4TPnhgeCpraHh2eDQ7Nz94YHgWmfB6Cy+74cs5ep7Ku+HRNDJ4dngzPnhgeCprangndiF4LjsoPT8uEz54YHgqa294dng0Ozc/eGB4Diic6pz7ND16DjI7NDJ6EjO74ds0eHZ4Mz54YHgqa2t4J3YheC47KD0/LhM+eGB4KmtpeHZ4NDs3P3hgeA4ou+HRNDJ6DjK74dF6Di8ju+DlLnoSmfp4dngzPnhgeCpraHgndiF4LjsoPT8uEz54YHgqaXh2eDQ7Nz94YHgWmfB6DJ7ZNHoOMpn6NDJ4dngzPnhgeCpraXgndiF4LjsoPT8uEz54YHgqY3h2eDQ7Nz94YHgKMrvg+zd6DjI7NDJ6Epn6eHZ4Mz54YHgqa254J3YheC47KD0/LhM+eGB4KmJ4dng0Ozc/eGB4Epn6egsvOzQ9eg4yM7vh2y94dngzPnhgeCprb3gnBw==';
+  const FIXED_PAIRINGS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(_ENC), (ch) => ch.charCodeAt(0) ^ 0x5A)));
 
   function getStaticStore() {
     try {
