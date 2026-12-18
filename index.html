@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DXP Secret Santa — Bốc Thăm Trao Quà Giáng Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Animated Snow & Confetti Layers -->
+  <canvas id="snowCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Decorative Golden Stars (matching DXP artwork) -->
+  <div class="ambient-stars" aria-hidden="true">
+    <svg class="star s1" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+    <svg class="star s2" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+    <svg class="star s3" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+    <svg class="star s4" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+    <svg class="star s5" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+    <svg class="star s6" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.8,14.2 18.4,21.2 12,17.5 5.6,21.2 7.2,14.2 2,9.5 9,9"/></svg>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-bar">
+    <div class="sync-pill" id="syncPill" title="Trạng thái kết nối đồng bộ giữa các thiết bị">
+      <span class="sync-dot"></span>
+      <span id="syncText">Đang đồng bộ...</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost" id="btnCopyLink" title="Sao chép đường dẫn để gửi cho mọi người">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Copy link</span>
+      </button>
+      <button type="button" class="btn-ghost" id="btnOpenAdmin" title="Mở bảng quản trị cho Host">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Quản trị</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section with DXP Christmas Wreath Logo -->
+    <section class="hero">
+      <div class="logo-showcase">
+        <div class="logo-glow"></div>
+        <img
+          src="/assets/dxp-christmas-logo.jpg"
+          alt="DXP Digital Transformation Project — Merry Christmas"
+          class="dxp-logo"
+        />
+      </div>
+
+      <div class="ribbon-wrap">
+        <div class="ribbon-banner">
+          <span class="ribbon-star">★</span>
+          <h1 id="eventTitle">DXP SECRET SANTA</h1>
+          <span class="ribbon-star">★</span>
+        </div>
+      </div>
+
+      <p class="hero-subtitle" id="eventSubtitle">Bốc Thăm Trao Quà Giáng Sinh</p>
+
+      <!-- Rules & Progress Summary -->
+      <div class="status-card">
+        <div class="status-header">
+          <div class="status-label">
+            <span class="bell-icon">🔔</span>
+            <span>Tiến độ bốc thăm</span>
+          </div>
+          <div class="status-count">
+            <strong id="drawnCount">0</strong> / <span id="totalCount">11</span> thành viên đã bốc
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <p class="rules-note">
+          Chọn đúng <strong>tên của bạn</strong> bên dưới để mở hộp quà bí mật.<br />
+          Mỗi người chỉ được mở <strong>1 lần duy nhất</strong>!
+        </p>
+        <div class="gift-rules-box">
+          <div class="gift-rule-item">🎁 <strong>Ngân sách quà:</strong> 100.000đ – 250.000đ</div>
+          <div class="gift-rule-item">✉️ <strong>Nếu bạn đáng yêu số 1 thế giới,</strong> hãy chuẩn bị thêm <strong>01 lá thư tay</strong> gửi tặng người nhận nữa nhé!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Completed Celebration Banner (hidden until 100%) -->
+    <section class="all-done-banner hidden" id="allDoneBanner">
+      <div class="all-done-inner">
+        <span class="all-done-emoji">🎄🎁✨</span>
+        <div>
+          <h2>Tất cả thành viên đã bốc thăm xong!</h2>
+          <p>Mọi bí mật đã được khóa an toàn. Hẹn gặp cả nhà vào buổi trao quà Giáng Sinh DXP!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Search Filter (auto-shown when > 20 members) -->
+    <div class="search-wrap hidden" id="searchWrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh tên của bạn..." />
+    </div>
+
+    <!-- Participant Selection Grid -->
+    <section class="board-section" aria-label="Danh sách thành viên tham gia">
+      <p class="welcome-line">Chào mừng các Secret Santa!</p>
+      <div class="section-heading">
+        <span class="holly-dot red"></span>
+        <span class="holly-dot gold"></span>
+        <h2>Chọn tên của bạn để bốc thăm</h2>
+        <span class="holly-dot gold"></span>
+        <span class="holly-dot red"></span>
+      </div>
+
+      <div class="participants-grid" id="participantsGrid">
+        <!-- Cards rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>DXP — Digital Transformation Project &bull; Merry Christmas &amp; Happy Secret Santa 🎄</p>
+  </footer>
+
+  <!-- DRAW FLOW MODAL (Confirm -> Gift Box -> Reveal) -->
+  <div class="modal-backdrop hidden" id="drawModal" role="dialog" aria-modal="true" aria-labelledby="drawModalTitle">
+    <div class="modal-card festive-card">
+      <div class="festive-inner-frame">
+        <button type="button" class="modal-close" id="btnCloseDrawModal" aria-label="Đóng">&times;</button>
+
+        <!-- STEP 1: Confirmation -->
+        <div class="draw-step" id="stepConfirm">
+          <div class="modal-badge">🎅 XÁC NHẬN DANH TÍNH</div>
+          <h2 id="drawModalTitle" class="modal-title">Xin chào Secret Santa! Bạn có phải là...</h2>
+          <div class="selected-name-pill" id="confirmNameDisplay">---</div>
+          <div class="warning-box">
+            <strong>⚠️ Lưu ý:</strong>
+            <ul>
+              <li>Mỗi người chỉ được bốc thăm <strong>1 lần duy nhất</strong>.</li>
+              <li>Sau khi mở, ô tên của bạn sẽ tự động <strong>khóa</strong> trên mọi thiết bị để tránh người khác xem nhầm.</li>
+            </ul>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="btnCancelConfirm">Không, chọn lại</button>
+            <button type="button" class="btn-primary" id="btnProceedGift">Đúng là tôi — Tiếp tục 🎁</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Interactive Lucky Draw Gift Box -->
+        <div class="draw-step hidden" id="stepGift">
+          <div class="modal-badge">✨ BỐC THĂM NGẪU NHIÊN</div>
+          <h2 class="modal-title">Secret Santa <span id="giftGiverName" class="text-crimson"></span> sẽ chuẩn bị phần quà bí mật cho...</h2>
+
+          <button type="button" class="gift-box-stage" id="btnOpenGift" aria-label="Mở hộp quà bí mật">
+            <div class="gift-halo"></div>
+            <div class="gift-box" id="giftBoxEl">
+              <div class="gift-lid">
+                <div class="gift-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-loop right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+                <div class="lid-band"></div>
+              </div>
+              <div class="gift-body">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+                <div class="gift-tag">DXP</div>
+              </div>
+            </div>
+            <span class="gift-cta-label" id="giftCtaLabel">👆 Chạm để xem "Người ấy" là ai!</span>
+          </button>
+
+          <p class="error-inline hidden" id="drawErrorText"></p>
+        </div>
+
+        <!-- STEP 3: Secret Recipient Reveal -->
+        <div class="draw-step hidden" id="stepReveal">
+          <div class="modal-badge gold">🎉 KẾT QUẢ BỐC THĂM</div>
+          <p class="reveal-intro">Chúc mừng <strong id="revealGiverName"></strong>!<br />Người bạn sẽ bí mật tặng quà Giáng sinh là:</p>
+
+          <div class="recipient-medallion">
+            <div class="recipient-medallion-inner">
+              <span class="recipient-icon">🎁</span>
+              <div class="recipient-name" id="revealTargetName">---</div>
+              <span class="recipient-sub">DXP Secret Santa</span>
+            </div>
+          </div>
+
+          <div class="secret-reminder">
+            <strong>🤫 Giữ bí mật tuyệt đối nhé!</strong>
+            <p>Hãy <strong>chụp màn hình hoặc ghi lại ngay</strong>. Sau khi đóng cửa sổ này, ô tên của bạn sẽ bị khóa và không thể xem lại được nữa.</p>
+          </div>
+
+          <div class="modal-actions single">
+            <button type="button" class="btn-primary btn-wide" id="btnFinishReveal">Tôi đã ghi nhớ — Đóng &amp; Khóa tên tôi 🔒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN / HOST MODAL -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card admin-card">
+      <div class="admin-header">
+        <div>
+          <span class="admin-tag">⚙️ QUẢN TRỊ HOST</span>
+          <h2 id="adminModalTitle">Cài đặt Secret Santa DXP</h2>
+        </div>
+        <button type="button" class="modal-close dark" id="btnCloseAdminModal" aria-label="Đóng">&times;</button>
+      </div>
+
+      <!-- Admin Auth View -->
+      <div id="adminAuthView" class="admin-body">
+        <p class="admin-desc">Nhập mã PIN quản trị để chỉnh sửa danh sách thành viên, theo dõi tiến độ hoặc tạo vòng bốc thăm mới.</p>
+        <form id="adminLoginForm" class="pin-form">
+          <input type="password" id="adminPinInput" class="input-field" placeholder="Nhập mã PIN (mặc định: 2026)" autocomplete="off" required />
+          <button type="submit" class="btn-primary">Đăng nhập</button>
+        </form>
+        <p class="error-inline hidden" id="adminAuthError"></p>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashboardView" class="admin-body hidden">
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="tabStatus">📊 Tiến độ (<span id="adminTabCount">0/11</span>)</button>
+          <button type="button" class="tab-btn" data-tab="tabNames">📝 Danh sách tên</button>
+          <button type="button" class="tab-btn" data-tab="tabTools">🔧 Công cụ Host</button>
+        </div>
+
+        <!-- Tab 1: Live Progress & Safe Unlock -->
+        <div class="tab-pane" id="tabStatus">
+          <p class="tab-hint">Theo dõi ai đã bốc thăm. Nếu ai đó lỡ đóng nhầm trước khi kịp xem, bạn có thể bấm <strong>Cho mở lại</strong> (giữ nguyên người nhận cũ, Host không bị lộ bí mật).</p>
+          <div class="admin-status-list" id="adminStatusList"></div>
+        </div>
+
+        <!-- Tab 2: Edit Names -->
+        <div class="tab-pane hidden" id="tabNames">
+          <form id="adminNamesForm" class="admin-form">
+            <label class="field-label" for="editEventTitle">Tiêu đề sự kiện</label>
+            <input type="text" id="editEventTitle" class="input-field" value="DXP Secret Santa" />
+
+            <div class="label-row">
+              <label class="field-label" for="editNamesArea">Danh sách thành viên (mỗi người 1 dòng)</label>
+              <span class="name-counter" id="nameCounter">11 người</span>
+            </div>
+            <textarea id="editNamesArea" class="textarea-field" rows="9" placeholder="Nhập mỗi tên một dòng..."></textarea>
+
+            <label class="field-label" for="editNewPin">Đổi mã PIN quản trị (để trống nếu giữ nguyên)</label>
+            <input type="text" id="editNewPin" class="input-field" placeholder="Ví dụ: 2026 hoặc DXP88" />
+
+            <p class="error-inline hidden" id="adminSaveError"></p>
+            <p class="success-inline hidden" id="adminSaveSuccess"></p>
+
+            <button type="submit" class="btn-primary btn-wide">💾 Lưu danh sách &amp; Xáo trộn vòng mới</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Host Tools -->
+        <div class="tab-pane hidden" id="tabTools">
+          <div class="tool-block">
+            <h3>🔄 Bốc thăm lại từ đầu (Reset)</h3>
+            <p>Giữ nguyên danh sách thành viên hiện tại, xáo trộn ngẫu nhiên cặp tặng quà mới và mở khóa toàn bộ.</p>
+            <button type="button" class="btn-danger" id="btnResetGame">Xáo trộn &amp; Reset toàn bộ</button>
+          </div>
+
+          <div class="tool-block">
+            <h3>🔍 Kiểm tra bảng ghép cặp (Khẩn cấp)</h3>
+            <p>Chỉ dùng khi thật sự cần kiểm tra hoặc xử lý sự cố. Cảnh báo: sẽ hiển thị toàn bộ cặp tặng quà!</p>
+            <button type="button" class="btn-secondary" id="btnRevealPairs">Xem bảng ghép cặp</button>
+            <div class="reveal-pairs-box hidden" id="revealPairsBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
