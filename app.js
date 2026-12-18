@@ -106,23 +106,23 @@
   }
 
   // --- Static Fallback (GitHub Pages) ---
-  const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v5';
+  const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v6';
   const FIXED_PAIRINGS = [
-    { id: 'p1', name: 'Phạm Thị Lan', targetId: 'p5' },
-    { id: 'p2', name: 'Nguyễn Văn Hiếu', targetId: 'p12' },
+    { id: 'p1', name: 'Phạm Thị Lan', targetId: 'p2' },
+    { id: 'p2', name: 'Nguyễn Văn Hiếu', targetId: 'p11' },
     { id: 'p3', name: 'Nguyễn Thị Hồng Thủy', targetId: 'p13' },
-    { id: 'p4', name: 'Phạm Quốc Huy', targetId: 'p3' },
-    { id: 'p5', name: 'Võ Minh Trường', targetId: 'p15' },
-    { id: 'p6', name: 'Trương Đình Phúc', targetId: 'p14' },
-    { id: 'p7', name: 'Bá Đình Huỳnh', targetId: 'p8' },
-    { id: 'p8', name: 'Nguyễn Ngọc Hải Hà', targetId: 'p10' },
-    { id: 'p9', name: 'Võ Thị Minh Huyền', targetId: 'p2' },
-    { id: 'p10', name: 'Lê Quốc Định', targetId: 'p7' },
-    { id: 'p11', name: 'Trương Thanh Hiền', targetId: 'p9' },
-    { id: 'p12', name: 'Trịnh Thị Tuyết Hà', targetId: 'p11' },
-    { id: 'p13', name: 'Lê Văn Thành', targetId: 'p6' },
-    { id: 'p14', name: 'Phạm Thanh Hà', targetId: 'p4' },
-    { id: 'p15', name: 'Hà Quang Thiều', targetId: 'p1' },
+    { id: 'p4', name: 'Phạm Quốc Huy', targetId: 'p9' },
+    { id: 'p5', name: 'Võ Minh Trường', targetId: 'p14' },
+    { id: 'p6', name: 'Trương Đình Phúc', targetId: 'p7' },
+    { id: 'p7', name: 'Bá Đình Huỳnh', targetId: 'p12' },
+    { id: 'p8', name: 'Nguyễn Ngọc Hải Hà', targetId: 'p6' },
+    { id: 'p9', name: 'Võ Thị Minh Huyền', targetId: 'p10' },
+    { id: 'p10', name: 'Lê Quốc Định', targetId: 'p15' },
+    { id: 'p11', name: 'Trương Thanh Hiền', targetId: 'p1' },
+    { id: 'p12', name: 'Trịnh Thị Tuyết Hà', targetId: 'p5' },
+    { id: 'p13', name: 'Lê Văn Thành', targetId: 'p8' },
+    { id: 'p14', name: 'Phạm Thanh Hà', targetId: 'p3' },
+    { id: 'p15', name: 'Hà Quang Thiều', targetId: 'p4' },
   ];
 
   function getStaticStore() {
