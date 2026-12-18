@@ -106,7 +106,7 @@
   }
 
   // --- Static Fallback (GitHub Pages) ---
-  const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v1';
+  const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v2';
   const DEFAULT_NAMES = [
     'Phạm Thị Lan',
     'Nguyễn Văn Hiếu',
@@ -119,6 +119,8 @@
     'Võ Thị Minh Huyền',
     'Lê Quốc Định',
     'Trương Thanh Hiền',
+    'Trịnh Thị Tuyết Hà',
+    'Lê Văn Thành',
   ];
 
   function createDerangement(n) {
