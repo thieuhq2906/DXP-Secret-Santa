@@ -105,28 +105,126 @@
     }
   }
 
+  // --- Static Fallback (GitHub Pages) ---
+  const STATIC_STORAGE_KEY = 'dxp_secret_santa_static_v1';
+  const DEFAULT_NAMES = [
+    'Phạm Thị Lan',
+    'Nguyễn Văn Hiếu',
+    'Nguyễn Thị Hồng Thủy',
+    'Phạm Quốc Huy',
+    'Võ Minh Trường',
+    'Trương Đình Phúc',
+    'Bá Đình Huỳnh',
+    'Nguyễn Ngọc Hải Hà',
+    'Võ Thị Minh Huyền',
+    'Lê Quốc Định',
+    'Trương Thanh Hiền',
+  ];
+
+  function createDerangement(n) {
+    const idx = Array.from({ length: n }, (_, i) => i);
+    for (let attempt = 0; attempt < 200; attempt++) {
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      if (idx.every((v, i) => v !== i)) return idx;
+    }
+    return idx.map((_, i) => (i + 1) % n);
+  }
+
+  function getStaticStore() {
+    try {
+      const raw = localStorage.getItem(STATIC_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.participants) && parsed.participants.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {}
+    const perm = createDerangement(DEFAULT_NAMES.length);
+    const participants = DEFAULT_NAMES.map((name, i) => ({
+      id: `p${i + 1}`,
+      name,
+      targetId: `p${perm[i] + 1}`,
+      drawn: false,
+      drawnAt: null,
+    }));
+    const store = {
+      eventTitle: 'DXP Secret Santa',
+      subtitle: 'Bốc Thăm Trao Quà Giáng Sinh',
+      participants,
+    };
+    localStorage.setItem(STATIC_STORAGE_KEY, JSON.stringify(store));
+    return store;
+  }
+
+  function toPublicState(store) {
+    const drawnCount = store.participants.filter((p) => p.drawn).length;
+    return {
+      eventTitle: store.eventTitle,
+      subtitle: store.subtitle,
+      totalCount: store.participants.length,
+      drawnCount,
+      participants: store.participants.map((p) => ({
+        id: p.id,
+        name: p.name,
+        drawn: !!p.drawn,
+        drawnAt: p.drawnAt || null,
+      })),
+    };
+  }
+
   // --- API Helpers ---
   async function apiGet(path) {
-    const res = await fetch(path, { cache: 'no-store' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Lỗi kết nối máy chủ.');
-    return data;
+    try {
+      const res = await fetch(path, { cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Lỗi kết nối máy chủ.');
+      return data;
+    } catch (err) {
+      if (path === '/api/state') {
+        return toPublicState(getStaticStore());
+      }
+      throw err;
+    }
   }
 
   async function apiPost(path, payload) {
-    const res = await fetch(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const err = new Error(data.error || 'Yêu cầu thất bại.');
-      err.status = res.status;
-      err.data = data;
+    try {
+      const res = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || 'Yêu cầu thất bại.');
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    } catch (err) {
+      if (path === '/api/draw') {
+        const store = getStaticStore();
+        const giver = store.participants.find((p) => p.id === payload.id);
+        if (!giver) throw new Error('Không tìm thấy thành viên.');
+        if (giver.drawn) throw new Error('Thành viên này đã bốc thăm rồi.');
+        const target = store.participants.find((p) => p.id === giver.targetId);
+        giver.drawn = true;
+        giver.drawnAt = new Date().toISOString();
+        localStorage.setItem(STATIC_STORAGE_KEY, JSON.stringify(store));
+        return {
+          ok: true,
+          giverName: giver.name,
+          targetName: target ? target.name : '',
+          state: toPublicState(store),
+        };
+      }
       throw err;
     }
-    return data;
   }
 
   // --- Fetch & Render Board ---
